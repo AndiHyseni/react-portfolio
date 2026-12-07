@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andi Hyseni – Software Engineer</title>
+<meta name="description" content="Andi Hyseni, Software Engineer in Prishtina. React, Node.js, TypeScript, Odoo and AI-powered products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, confident – an engineer's monograph.
+   IDEA: a technical drawing sheet of the systems he builds.
+   PICTURE: the Foleja system drawn as a schematic: marketplace → Odoo → FCM → Fiscal Connector → printer.
+   COLOUR and TYPE: white, black ink, concrete planes, one safety-yellow element; Hanken Grotesk.
+   LAYOUT: modest title in the corner, wide margins, one big drawing, ruled sections. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ececea);--mute:light-dark(#5b5b58,#a3a39e);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#111111,#d0d0cc);--rule:light-dark(#e2e2de,#34342f);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--rule)}
+.lede{color:var(--mute);max-width:60ch;margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.mark{font-weight:600;text-decoration:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--mute);padding:10px 10px;border-radius:6px;font-size:15px}
+.nav a:hover{color:var(--ink);background:var(--plane)}
+@media(max-width:600px){.nav a{padding:8px 6px;font-size:14px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#home">Andi Hyseni</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding-block:clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:-.02em}
+.role{font-size:20px;margin:14px 0 0}
+.hero p.lede{font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:500}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--plane);color:var(--ink)}
+.sheet{background:var(--plane);border-radius:4px;padding:clamp(20px,3vw,36px);position:relative;
+  background-image:linear-gradient(color-mix(in srgb,var(--line) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 9%,transparent) 1px,transparent 1px);background-size:24px 24px}
+.sheet .cap{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;flex-wrap:wrap}
+.flow{display:grid;gap:0}
+.node{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;opacity:0;transform:translateY(8px);animation:in .5s ease forwards}
+.node b{font-weight:600}
+.node span{color:var(--mute);font-size:14px}
+.node.hot{background:var(--y);color:#111;border-color:#111}
+.node.hot span{color:#333}
+.link{position:relative;height:42px;margin-left:28px;border-left:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;align-items:center;padding-left:14px}
+.link::after{content:"";position:absolute;left:-5px;bottom:0;border:4.5px solid transparent;border-top:6px solid var(--line);border-bottom:0}
+.flow>*:nth-child(3){animation-delay:.15s}.flow>*:nth-child(5){animation-delay:.3s}.flow>*:nth-child(7){animation-delay:.45s}.flow>*:nth-child(9){animation-delay:.6s}.flow>*:nth-child(11){animation-delay:.75s}
+@keyframes in{to{opacity:1;transform:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Andi Hyseni</h1>
+      <p class="role">Software Engineer</p>
+      <p class="lede">I build web platforms, e-commerce systems, ERP integrations and AI-powered products, from the database to the interface. Currently at Foleja.com in Prishtina.</p>
+      <ul class="facts">
+        <li>Prishtina, Kosovo</li><li>4+ years experience</li><li>MSc, Computer Engineering</li>
+      </ul>
+      <div class="cta">
+        <a class="btn solid" href="#contact">Get in touch</a>
+        <a class="btn" href="#projects">See projects</a>
+      </div>
+    </div>
+    <figure class="sheet" aria-label="Schematic of the Foleja order-to-fiscal-printer system">
+      <div class="cap"><span>Drawing: Foleja platform flow</span><span>Built at Foleja, 2023–present</span></div>
+      <div class="flow">
+        <div class="node"><b>Sellers &amp; suppliers</b><span>CSV · XLSX · XML · FTP feeds</span></div>
+        <div class="link">import, mapping, translation</div>
+        <div class="node hot"><b>Foleja Middleware</b><span>Node.js · React · AI agent</span></div>
+        <div class="link">products, prices, stock</div>
+        <div class="node"><b>Foleja.com marketplace</b><span>Shopware storefront</span></div>
+        <div class="link">same shop, native shell</div>
+        <div class="node"><b>Foleja mobile apps</b><span>iOS · Android · Kosovo &amp; Albania</span></div>
+        <div class="link">orders, invoices</div>
+        <div class="node"><b>Odoo ERP</b><span>custom modules · Python</span></div>
+        <div class="link">invoice &amp; Z-report jobs via Firebase</div>
+        <div class="node"><b>Fiscal Connector</b><span>Electron · prints to fiscal printer</span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+.jobs{margin-top:36px;display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--rule)}
+.job .when{color:var(--mute);font-size:15px;white-space:nowrap}
+.job h3{font-size:22px;line-height:1.2}
+.job .where{color:var(--mute);margin:4px 0 10px}
+.job ul{margin:0;padding-left:18px;max-width:70ch}
+.job li{margin:6px 0}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="jobs">
+      <article class="job">
+        <div class="when">Sep 2023 – Present</div>
+        <div>
+          <h3>Software Engineer, Foleja.com</h3>
+          <p class="where">Prishtina</p>
+          <ul>
+            <li>Develop and maintain Foleja.com, a large online marketplace across technology, home &amp; office, clothing, kids and pet care.</li>
+            <li>Develop Foleja Middleware, the seller and product platform behind the marketplace, including an AI agent with MCP and vector search.</li>
+            <li>Built the Foleja mobile apps for Kosovo and Albania (iOS and Android) with React Native and Expo.</li>
+            <li>Customize and integrate Odoo ERP with the marketplace: modules, business workflows and data sync.</li>
+            <li>Develop Accurify, an AI accounting platform for Kosovo businesses built with Django, PostgreSQL, Next.js and OpenAI.</li>
+            <li>Built Fiscal Connector, the Electron desktop app that links Odoo to fiscal printers.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">May 2022 – Aug 2023</div>
+        <div>
+          <h3>Software Engineer, Appdec</h3>
+          <p class="where">Prishtina</p>
+          <ul>
+            <li>Developed Checkoutstore.co.uk, an e-commerce platform for businesses: product listings, order tracking, inventory and multiple payment methods.</li>
+            <li>Built and maintained web applications for international clients with React, Node.js and MySQL.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:36px}
+.card{border:1px solid var(--rule);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card.lead{grid-column:1/-1;background:var(--plane);border-color:transparent;padding:clamp(24px,4vw,44px)}
+.card.lead h3{font-size:clamp(28px,3.4vw,36px);line-height:1.05}
+.card h3{font-size:21px;line-height:1.2}
+.meta{font-size:14px;color:var(--mute)}
+.card p{margin:0;color:var(--mute);max-width:68ch}
+.card.lead p{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px;list-style:none;padding-left:0}
+.tags li{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:3px 10px}
+.card.lead .tags li{border-color:var(--line)}
+.own{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;padding:3px 10px;border-radius:999px;width:max-content}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lede">Products I have built or shipped, from full platforms to client websites.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin-top:36px}
+.skills h3{font-size:15px;color:var(--mute);font-weight:500;margin-bottom:10px}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:48px}
+.edu div{border-top:2px solid var(--ink);padding-top:14px}
+.edu b{display:block;font-weight:600}
+.edu span{color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills &amp; education</h2>
+    <div class="skills">
+      <div><h3>Languages</h3><ul><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>SQL</li><li>HTML &amp; CSS</li></ul></div>
+      <div><h3>Frameworks &amp; tools</h3><ul><li>React</li><li>Node.js</li><li>ASP.NET</li><li>Electron</li><li>Odoo</li><li>Firebase</li></ul></div>
+      <div><h3>Data</h3><ul><li>MySQL</li><li>Database design</li><li>API integration</li></ul></div>
+      <div><h3>Practice</h3><ul><li>System architecture</li><li>Testing &amp; debugging</li><li>Performance optimization</li></ul></div>
+    </div>
+    <div class="edu">
+      <div><b>MSc, Electrical and Computer Engineering</b><span>University of Prishtina (FIEK) · 2023 – 2026</span></div>
+      <div><b>BSc, Electrical and Computer Engineering</b><span>University of Prishtina (FIEK) · 2018 – 2023</span></div>
+      <div><b>Languages</b><span>Albanian (native) · English (C1, fluent)</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg);border-top:0}
+.contact .lede{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.rows{margin-top:32px;display:grid;gap:0;max-width:760px}
+.row{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));align-items:center}
+.row span{opacity:.7;font-size:15px}
+.row a{font-size:clamp(18px,2.4vw,24px);text-decoration:none;overflow-wrap:anywhere}
+.row a:hover{text-decoration:underline}
+.row a:focus-visible{outline-color:var(--bg)}
+.copy{margin-left:10px;font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid color-mix(in srgb,var(--bg) 40%,var(--ink));background:transparent;color:var(--bg);cursor:pointer}
+footer{padding:28px 0;color:var(--mute);font-size:14px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p class="lede">Open to full-time remote roles and freelance projects.</p>
+    <div class="rows">
+      <div class="row"><span>Email</span><div><a href="mailto:hyseniandi6@gmail.com">hyseniandi6@gmail.com</a><button class="copy" id="copy" type="button">Copy</button></div></div>
+      <div class="row"><span>Phone</span><a href="tel:+38349377193">+383 49 377 193</a></div>
+      <!-- Replace the two URLs below with your real profile links -->
+      <div class="row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/andi-hyseni">linkedin.com/in/andi-hyseni</a></div>
+      <div class="row"><span>GitHub</span><a href="https://github.com/AndiHyseni">github.com/AndiHyseni</a></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© <span id="yr"></span> Andi Hyseni · Prishtina, Kosovo</div></footer>
+
+<script>
+{
+const projects=[
+ {lead:true,name:"Antberg",meta:"Real-estate platform · Germany · sole developer",own:"Built end to end",text:"A platform that helps buyers and investors find the most suitable properties and buildings to buy or renovate in Germany. I designed and developed it entirely on my own: architecture, database, backend, frontend and deployment.",tags:["Real estate","Full-stack","Architecture","Deployment"]},
+ {name:"Foleja.com",meta:"E-commerce marketplace · 2023–present",text:"Large online marketplace with secure payments, promotions and thousands of products across many categories.",tags:["React","Node.js","MySQL"]},
+ {name:"Foleja Middleware",meta:"Foleja · seller & product platform",text:"The platform sellers use to run their catalog on Foleja: product imports and exports (CSV, XLSX, XML, FTP), category and attribute mapping, image storage, automatic translation, market-price monitoring, campaigns, roles and permissions, and an AI agent with MCP and vector search.",tags:["Node.js","Express","TypeScript","MySQL","React","Ant Design","OpenAI","Qdrant"]},
+ {name:"Foleja mobile apps",meta:"Foleja · iOS & Android · Kosovo and Albania",text:"Two store apps, Foleja and Foleja Albania: a native shell around the Shopware storefront that injects JavaScript for native menus, cart and account, with push notifications, deep links and Klaviyo marketing.",tags:["React Native","Expo","Expo Router","EAS","Zustand","Klaviyo"]},
+ {name:"Odoo ERP integration",meta:"Foleja · ERP",text:"Custom Odoo modules and workflows connecting the marketplace to accounting, invoicing and operations.",tags:["Odoo","Python"]},
+ {name:"Fiscal Connector",meta:"Desktop app · 2024",text:"Windows tray app that receives invoice and Z-report jobs from Odoo via Firebase and writes .inp files for fiscal printers. Online/offline status and auto-start.",tags:["Electron","Firebase","Odoo"]},
+ {name:"Accurify",meta:"Foleja · AI accounting platform",text:"Accounting software for Kosovo businesses: journals with balanced posting and audit trail, client/vendor/employee workspaces, document uploads and AI assistants that draft and explain entries for review.",tags:["Django","PostgreSQL","Next.js","OpenAI"]},
+ {name:"News Portal AI",meta:"AI product · 2025",text:"Collects, analyzes and summarizes news from trusted sources in real time, tailored to each reader's interests.",tags:["AI","LLM","Node.js"]},
+ {name:"Metro Estates",url:"https://metro-estates.ch",meta:"Real-estate platform · Switzerland",text:"Platform for off-market properties: property search and listings, accounts for agents, agencies and owners, listing creation, favorites and newsletter. German-language site.",tags:["Real estate","Listings","Web platform"]},
+ {name:"Checkoutstore.co.uk",meta:"Appdec · E-commerce platform",text:"E-commerce platform for businesses: product listings, order tracking, inventory and multiple payment methods.",tags:["E-commerce","React"]},
+ {name:"Client websites",meta:"2023–2025",text:"Fije Per Pe (bilingual uniform business, Prishtina), Kass Tech Remodeling (New Jersey) and Sunrise Tours and Travel (New York).",tags:["Websites","SEO","Responsive"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("grid").innerHTML=projects.map(p=>`<article class="card${p.lead?" lead":""}">${p.own?`<span class="own">${esc(p.own)}</span>`:""}<h3>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a>`:esc(p.name)}</h3><div class="meta">${esc(p.meta)}</div><p>${esc(p.text)}</p><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></article>`).join("");
+document.getElementById("yr").textContent=new Date().getFullYear();
+const b=document.getElementById("copy");
+b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("hyseniandi6@gmail.com");b.textContent="Copied"}catch(e){b.textContent="Select to copy"}setTimeout(()=>b.textContent="Copy",1800)});
+}
+</script>
+</body>
+</html>
